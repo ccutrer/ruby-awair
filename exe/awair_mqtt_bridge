@@ -81,7 +81,7 @@ device.property("tvocs",
                 :integer,
                 data["voc"],
                 unit: "ppb",
-                hass: { sensor: { device_class: :volatile_organic_compounds,
+                hass: { sensor: { device_class: :volatile_organic_compounds_parts,
                                   state_class: :measurement } })
 device.property("pm2-5",
                 "Fine particle concentration",
