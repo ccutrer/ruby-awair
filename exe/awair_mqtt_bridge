@@ -4,6 +4,7 @@
 require "faraday_middleware"
 require "mqtt-homeassistant"
 require "optparse"
+require "uri"
 
 refresh = 30.0
 
@@ -19,12 +20,22 @@ end
 
 options.parse!
 
-unless ARGV.length == 2
+unless ARGV.length >= 2
   puts options
   exit 1
 end
 
-awair = Faraday.new(url: "http://#{ARGV[0]}/air-data/latest") do |f|
+host = ARGV[0...-1].find do |h|
+  Socket.getaddrinfo(h, nil, Socket::AF_INET, Socket::SOCK_STREAM)
+rescue SocketError
+  next
+end
+unless host
+  warn "Could not resolve any of the provided hostnames: #{ARGV[0...-1].join(", ")}"
+  exit 1
+end
+
+awair = Faraday.new(url: "http://#{host}/air-data/latest") do |f|
   f.request :retry
   f.response :raise_error
   f.response :json
@@ -34,7 +45,9 @@ end
 config = awair.get("/settings/config/data").body
 data = awair.get.body
 
-homie = MQTT::Homie::Device.new(MQTT::Homie.escape_id(config["device_uuid"]), "Awair Air Quality Sensor", mqtt: ARGV[1])
+homie = MQTT::Homie::Device.new(MQTT::Homie.escape_id(config["device_uuid"]),
+                                "Awair Air Quality Sensor",
+                                mqtt: ARGV.last)
 homie.home_assistant_device = {
   manufacturer: "Awair Inc.",
   sw_version: config["fw_version"]
