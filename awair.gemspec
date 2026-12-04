@@ -19,8 +19,8 @@ Gem::Specification.new do |s|
 
   s.required_ruby_version = ">= 3.3"
 
-  s.add_dependency "faraday-highly_available_retries", "~> 0.1"
-  s.add_dependency "faraday_middleware", "~> 1.1"
-  s.add_dependency "mqtt-homeassistant", "~> 0.1"
+  s.add_dependency "faraday-net_http_persistent", "~> 2.3"
+  s.add_dependency "faraday-retry", "~> 2.4"
+  s.add_dependency "mqtt-homie-homeassistant", "~> 1.3"
   s.add_dependency "net-http-persistent", "~> 4.0"
 end

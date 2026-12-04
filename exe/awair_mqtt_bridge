@@ -1,8 +1,9 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require "faraday_middleware"
-require "mqtt-homeassistant"
+require "faraday/net_http_persistent"
+require "faraday/retry"
+require "mqtt-homie-homeassistant"
 require "optparse"
 require "uri"
 
